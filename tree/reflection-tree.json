@@ -1,0 +1,133 @@
+{
+  "tree": [
+    {
+      "id": "START",
+      "type": "start",
+      "text": "Hey. Glad you're here. Let's take a deep breath and look back at today—not as a set of tasks, but as how you lived it.",
+      "next": "OPEN_1"
+    },
+    {
+      "id": "OPEN_1",
+      "type": "question",
+      "text": "Before we dive in, how are you actually feeling right now?",
+      "options": [
+        { "text": "I'm exhausted", "target": "A1_BRIDGE", "value": "exhausted" },
+        { "text": "I'm still buzzing from the day", "target": "A1_BRIDGE", "value": "energetic" },
+        { "text": "I've checked out already", "target": "A1_BRIDGE", "value": "detached" },
+        { "text": "I feel pretty balanced", "target": "A1_BRIDGE", "value": "balanced" }
+      ]
+    },
+    {
+      "id": "A1_BRIDGE",
+      "type": "bridge",
+      "text": "It makes sense that you're feeling {OPEN_1.answer}. Let's look at the first piece: how much of today felt like it was in your hands?",
+      "next": "A1_Q1"
+    },
+    {
+      "id": "A1_Q1",
+      "type": "question",
+      "text": "When something unexpected cropped up today, what was your gut reaction?",
+      "options": [
+        { "text": "I immediately looked for a solution", "target": "A1_D1", "signal": "axis1:victor", "value": "solution-oriented" },
+        { "text": "I felt like it was just one more thing hitting me", "target": "A1_D1", "signal": "axis1:victim", "value": "overwhelmed" },
+        { "text": "I paused to see what I could actually control", "target": "A1_D1", "signal": "axis1:victor", "value": "composed" },
+        { "text": "I waited for the dust to settle", "target": "A1_D1", "signal": "axis1:victim", "value": "reactive" }
+      ]
+    },
+    {
+      "id": "A1_D1",
+      "type": "decision",
+      "logic": "signal:axis1:victor >= 1 ? A1_R_HIGH : A1_R_LOW"
+    },
+    {
+      "id": "A1_R_HIGH",
+      "type": "reflection",
+      "text": "You had a {A1_Q1.answer} approach. It’s a powerful thing to realize that even when the world is loud, you’re still the one choosing your steps.",
+      "next": "A2_START"
+    },
+    {
+      "id": "A1_R_LOW",
+      "type": "reflection",
+      "text": "Today felt like it was happening *to* you. That's heavy. But even in those moments where you felt {A1_Q1.answer}, you're here now, reflecting. That's a choice you just made.",
+      "next": "A2_START"
+    },
+    {
+      "id": "A2_START",
+      "type": "bridge",
+      "text": "Now, let's think about the people you crossed paths with today. Did you feel like you were giving, or just trying to keep your head above water?",
+      "next": "A2_Q1"
+    },
+    {
+      "id": "A2_Q1",
+      "type": "question",
+      "text": "Is there a moment today where you helped someone else, even in a small way?",
+      "options": [
+        { "text": "Yes, I went out of my way for someone", "target": "A2_D1", "signal": "axis2:contribution", "value": "generous" },
+        { "text": "I did my part, but I основном focused on my own list", "target": "A2_D1", "signal": "axis2:entitlement", "value": "focused" },
+        { "text": "I coached or taught someone something new", "target": "A2_D1", "signal": "axis2:contribution", "value": "helpful" },
+        { "text": "I was mostly looking for some support myself", "target": "A2_D1", "signal": "axis2:entitlement", "value": "needing-support" }
+      ]
+    },
+    {
+      "id": "A2_D1",
+      "type": "decision",
+      "logic": "signal:axis2:contribution >= 1 ? A2_R_GIVE : A2_R_TAKE"
+    },
+    {
+      "id": "A2_R_GIVE",
+      "type": "reflection",
+      "text": "Being {A2_Q1.answer} changes the energy of a team. When you give, you're not just doing a job; you're building a culture.",
+      "next": "A3_START"
+    },
+    {
+      "id": "A2_R_TAKE",
+      "type": "reflection",
+      "text": "It’s okay to be {A2_Q1.answer} sometimes. We all have days where we need to protect our energy. Just notice how that felt compared to days where you have more to give.",
+      "next": "A3_START"
+    },
+    {
+      "id": "A3_START",
+      "type": "bridge",
+      "text": "Last thing. Let's pull the lens back. How wide was your world today?",
+      "next": "A3_Q1"
+    },
+    {
+      "id": "A3_Q1",
+      "type": "question",
+      "text": "When you think about the impact of your work today, who was in the picture?",
+      "options": [
+        { "text": "Mainly just my own stress and goals", "target": "A3_D1", "signal": "axis3:self" },
+        { "text": "My team and how we did together", "target": "A3_D1", "signal": "axis3:altro" },
+        { "text": "The people who will actually use what I made", "target": "A3_D1", "signal": "axis3:altro" }
+      ]
+    },
+    {
+      "id": "A3_D1",
+      "type": "decision",
+      "logic": "signal:axis3:altro >= 1 ? A3_R_WIDE : A3_R_NARROW"
+    },
+    {
+      "id": "A3_R_WIDE",
+      "type": "reflection",
+      "text": "Looking beyond yourself is where real meaning lives. It makes your own challenges feel like part of a bigger, more important story.",
+      "next": "SUMMARY"
+    },
+    {
+      "id": "A3_R_NARROW",
+      "type": "reflection",
+      "text": "It’s easy to get tunnel vision when things are busy. But remember, what you do ripples out. You're part of something much larger than your inbox.",
+      "next": "SUMMARY"
+    },
+    {
+      "id": "SUMMARY",
+      "type": "summary",
+      "text": "You've finished your reflection. You started this session feeling {OPEN_1.answer}, and as you looked back, you saw moments where you were {A1_Q1.answer} and {A2_Q1.answer}.\n\nThat's your day. It wasn't perfect, but it was yours. How does it look to you now?",
+      "next": "END"
+    },
+    {
+      "id": "END",
+      "type": "end",
+      "text": "Rest up. You've earned it. See you tomorrow."
+    }
+  ]
+}
