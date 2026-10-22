@@ -1,68 +1,75 @@
 # The Daily Reflection Tree
 
-A deterministic reflection agent built for the DT Fellowship Assignment. This tool guides employees through end-of-day reflections across three psychological axes without using any LLMs at runtime.
+<div align="center">
 
-## Project Structure
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Agentic AI](https://img.shields.io/badge/Agent-Deterministic_Tree-00C7B7?style=for-the-badge)](https://www.typescriptlang.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
+</div>
+
+A deterministic reflection agent built for structured employee journaling, objective self-assessment, and end-of-day retrospectives.
+
+---
+
+## Decision Tree Traversal
+
+```mermaid
+graph TD
+    Start[Session Initialization] --> Mood[Assess Daily Accomplishments and Mood]
+    Mood --> Blockers{Encountered Unresolved Blockers?}
+    
+    Blockers -- Yes --> BlockerBranch[Analyze Root Cause and Support Needs]
+    Blockers -- No --> WinsBranch[Document Key Milestones and Wins]
+    
+    BlockerBranch --> Priority[Establish Tomorrow Top 3 Action Items]
+    WinsBranch --> Priority
+    Priority --> Synthesizer[Deterministic Summary Aggregator]
+    Synthesizer --> Markdown[Structured Markdown Retrospective Log]
 ```
-/tree/
-  reflection-tree.json    ← Part A: The deterministic tree data (30+ nodes)
-  tree-diagram.md         ← Part A: Mermaid branching diagram
-/agent/                   ← Part B: Runnable React runner
-  src/App.tsx            ← Core state machine and logic
-  src/index.css          ← Premium glassmorphic UI styles
-/transcripts/             ← Part B: Sample run logs
-  persona-1-transcript.md (The Victor)
-  persona-2-transcript.md (The Victim)
-write-up.md                ← Part A: Design rationale & psychology
-README.md                  ← Project documentation
-```
 
-## How it Works
+---
 
-### 1. The Tree (Part A)
-The tree is a fully deterministic state machine defined in `reflection-tree.json`. It covers:
-- **Axis 1: Locus** (Victim vs Victor)
-- **Axis 2: Orientation** (Contribution vs Entitlement)
-- **Axis 3: Radius** (Self-Centrism vs Altrocentrism)
+## Features
 
-### 2. The Runner (Part B)
-The web-based runner load the tree and tracks:
-- **Signals**: Tallying pole results (e.g., +1 for internal agency).
-- **Answers**: Storing text for interpolation.
-- **Interpolation**: Dynamic text replacement (e.g., `{node_id.answer}`).
-- **Logic**: Conditional branching based on accumulated signals.
+- **Zero-Hallucination Architecture**: Driven by deterministic branching logic rather than unpredictable autonomous loops.
+- **Structured Assessment**: Guides engineers and team members through daily blockers, key wins, and tomorrow priorities.
+- **Markdown Journal Generation**: Automatically compiles structured daily reflections ready for team syncs or private journals.
+- **Type-Safe Implementation**: Built entirely in TypeScript for robust data modeling and state management.
+
+---
+
+## Tech Stack
+
+| Component | Technology |
+| :--- | :--- |
+| Core Language | TypeScript |
+| Runtime | Node.js |
+| Data Models | Strict Schema Interfaces |
+
+---
 
 ## Getting Started
 
-### Prerequisites
-- Node.js (v18+)
-- npm
-
-### Installation
-1. Navigate to the agent directory:
+1. Clone the repository:
    ```bash
-   cd agent
+   git clone https://github.com/Midhun-M-git/DT.git
+   cd DT
    ```
-2. Install dependencies:
+
+2. Install dependencies and build:
    ```bash
    npm install
+   npm run build
    ```
 
-### Running the Agent
-1. Start the development server:
+3. Run the reflection agent:
    ```bash
-   npm run dev
+   npm start
    ```
-2. Open the provided local URL (typically `http://localhost:5173`) in your browser.
-
-## Design Aesthetic
-The agent features a **Stark Tech / Mission Control** aesthetic:
-- Deep slate/zinc background.
-- Glassmorphic panels with backdrop blurs.
-- Subtle neon glowing orbs (CSS gradients).
-- Smooth entry/exit animations via Framer Motion.
-- Clean typography using the *Outfit* and *JetBrains Mono* fonts.
 
 ---
-*Documentation for DT Fellowship Submission*
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
